@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MaliCafe.MenuPage"
+             xmlns:models="clr-namespace:MaliCafe.Models"
+             Title="MenuPage">
+
+        <Grid RowDefinitions="Auto,*">
+            <CollectionView x:Name="MenuList" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Drink">
+                    <VerticalStackLayout Padding="12">
+                        <Label Text="{Binding Name}" />
+                        <Label Text="{Binding Price,
+StringFormat='{0} บาท'}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </Grid>
+</ContentPage>
