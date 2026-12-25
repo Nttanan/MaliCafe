@@ -6,14 +6,22 @@
              Title="MenuPage">
 
         <Grid RowDefinitions="Auto,*">
-            <CollectionView x:Name="MenuList" Grid.Row="1">
+        <BoxView HeightRequest="50" Grid.Row="0" Background="Transparent"/>
+        <SearchBar x:Name="SearchDrinksInput" Grid.Row="0"  TextChanged="SearchBar_SearchButtonPressed" ></SearchBar>
+        <CollectionView x:Name="MenuList" Grid.Row="1"
+                        EmptyView="ไม่มีสิ้นค้า">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Drink">
-                    <VerticalStackLayout Padding="12">
-                        <Label Text="{Binding Name}" />
-                        <Label Text="{Binding Price,
-StringFormat='{0} บาท'}" />
-                    </VerticalStackLayout>
+                    <Grid Padding="12,8" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Image Source="{Binding Image}"
+                               WidthRequest="80"
+                               HeightRequest="80"
+                               Aspect="AspectFit" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                            <Label Text="{Binding Name}" FontSize="16" />
+                            <Label Text="{Binding Price, StringFormat='{0} บาท'}" />
+                        </VerticalStackLayout>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
