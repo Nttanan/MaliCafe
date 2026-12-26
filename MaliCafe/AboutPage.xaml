@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MaliCafe.AboutPage"
+             Title="เกี่ยวกับร้าน">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+            <Image Source="logo_badge.png" HeightRequest="160" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="🕒 เวลาเปิด-ปิด" FontAttributes="Bold" FontSize="16" />
+                <Label x:Name="HoursLabel" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="📍 ที่อยู่" FontAttributes="Bold" FontSize="16" />
+                <Label x:Name="AddressLabel" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="📞 โทรศัพท์" FontAttributes="Bold" FontSize="16" />
+                <Label x:Name="PhoneLabel" />
+            </VerticalStackLayout>
+
+            <Button Text="โทรหาร้าน"
+                    Style="{StaticResource OrderButton}"
+                    Clicked="OnCallClicked" />
+            <Button Text="เปิดแผนที่"
+                    Style="{StaticResource OrderButton}"
+                    Clicked="OnMapClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

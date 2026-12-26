@@ -3,9 +3,31 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MaliCafe.MainPage">
 
+    <ContentPage.Resources>
+        <Style x:Key="HomeCard" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+            <Setter Property="HeightRequest" Value="160" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style x:Key="HomeCardText" TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#14553A" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
     <ScrollView>
-        <Grid RowDefinitions="Auto, 2*, 2*" ColumnDefinitions="2*, 2*">
-            <Border x:Name="ShopCard" Grid.ColumnSpan="2">
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              ColumnDefinitions="*,*"
+              RowSpacing="12"
+              ColumnSpacing="12"
+              Padding="12">
+            <Border x:Name="ShopCard"
+                    Grid.ColumnSpan="2"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20">
                 <Grid>
                     <ImageButton x:Name="ShopButton"
                                  Source="{AppThemeBinding Light=shop_day.png, Dark=shop_night.png}"
@@ -28,16 +50,57 @@
                     </Border>
                 </Grid>
             </Border>
-            <BoxView Grid.Row="1" Grid.Column="0" BackgroundColor="Red"></BoxView>
-            <Button Grid.Row="1" Grid.Column="0"
-                    Text="ดูเมนู"
-                    Style="{StaticResource OrderButton}"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    Clicked="OnMenuClicked" />
-            <BoxView Grid.Row="1" Grid.Column="1" BackgroundColor="blue"></BoxView>
-            <BoxView Grid.Row="2" Grid.Column="0" BackgroundColor="green"></BoxView>
-            <BoxView Grid.Row="2" Grid.Column="1" BackgroundColor="Yellow"></BoxView>
+            <Border Grid.Row="1" Grid.Column="0"
+                    Style="{StaticResource HomeCard}"
+                    BackgroundColor="#FFE3BF"
+                    SemanticProperties.Description="ดูเมนู">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMenuClicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                    <Image Source="cat_tea.png" HeightRequest="88" />
+                    <Label Text="ดูเมนู" Style="{StaticResource HomeCardText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1"
+                    Style="{StaticResource HomeCard}"
+                    BackgroundColor="#D3EAF3"
+                    SemanticProperties.Description="ตะกร้า">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCartClicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                    <Image Source="state_order_success.png" HeightRequest="88" />
+                    <Label Text="ตะกร้า" Style="{StaticResource HomeCardText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0"
+                    Style="{StaticResource HomeCard}"
+                    BackgroundColor="#DCEFD9"
+                    SemanticProperties.Description="สะสมแต้ม">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnStampClicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                    <Image Source="stamp_on.png" HeightRequest="88" />
+                    <Label Text="สะสมแต้ม" Style="{StaticResource HomeCardText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="1"
+                    Style="{StaticResource HomeCard}"
+                    BackgroundColor="#F8DFD8"
+                    SemanticProperties.Description="เกี่ยวกับร้าน">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAboutClicked" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                    <Image Source="logo_badge.png" HeightRequest="88" />
+                    <Label Text="เกี่ยวกับร้าน" Style="{StaticResource HomeCardText}" />
+                </VerticalStackLayout>
+            </Border>
         </Grid>
     </ScrollView>
 

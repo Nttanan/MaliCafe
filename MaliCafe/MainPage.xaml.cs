@@ -23,7 +23,33 @@
             => await ShopCard.ScaleToAsync(1, 150, Easing.CubicOut);
 
         private async void OnMenuClicked(object? sender, EventArgs e)
-            => await Shell.Current.GoToAsync(nameof(MenuPage));
+            => await OpenAsync(sender, nameof(MenuPage));
+
+        private async void OnAboutClicked(object? sender, EventArgs e)
+            => await OpenAsync(sender, nameof(AboutPage));
+
+        private async void OnCartClicked(object? sender, EventArgs e)
+            => await DisplayAlertAsync("ตะกร้า", "หน้านี้กำลังจะมาเร็ว ๆ นี้", "ตกลง");
+
+        private async void OnStampClicked(object? sender, EventArgs e)
+            => await DisplayAlertAsync("สะสมแต้ม", "หน้านี้กำลังจะมาเร็ว ๆ นี้", "ตกลง");
+
+        bool isOpening;
+
+        private async Task OpenAsync(object? sender, string route)
+        {
+            if (isOpening) return;
+            isOpening = true;
+
+            if (sender is View card)
+            {
+                await card.ScaleToAsync(0.95, 80, Easing.CubicOut);
+                await card.ScaleToAsync(1, 80, Easing.CubicOut);
+            }
+            await Shell.Current.GoToAsync(route);
+
+            isOpening = false;
+        }
 
         private async void OnChange_Theme(object? sender, EventArgs e)
         {
