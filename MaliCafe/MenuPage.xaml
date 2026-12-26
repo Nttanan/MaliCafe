@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MaliCafe.MenuPage"
              xmlns:models="clr-namespace:MaliCafe.Models"
-             Title="MenuPage">
+             Title="Menus">
 
         <Grid RowDefinitions="Auto,*">
         <BoxView HeightRequest="50" Grid.Row="0" Background="Transparent"/>

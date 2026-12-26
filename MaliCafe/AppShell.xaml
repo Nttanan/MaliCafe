@@ -7,8 +7,7 @@
     Title="MaliCafe">
 
     <ShellContent
-        Title="MaliCafe"
-        ContentTemplate="{DataTemplate local:MenuPage}"
-        Route="MenuPage" />
-
+        Title="Mali Cafe"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage"/>
 </Shell>

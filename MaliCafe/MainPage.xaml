@@ -4,11 +4,41 @@
              x:Class="MaliCafe.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-           
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto, 2*, 2*" ColumnDefinitions="2*, 2*">
+            <Border x:Name="ShopCard" Grid.ColumnSpan="2">
+                <Grid>
+                    <ImageButton x:Name="ShopButton"
+                                 Source="{AppThemeBinding Light=shop_day.png, Dark=shop_night.png}"
+                                 Pressed="OnShopPressed"
+                                 Released="OnShopReleased"
+                                 Clicked="OnChange_Theme" />
+
+                    <Border x:Name="ThemeBadge"
+                            InputTransparent="True"
+                            HorizontalOptions="End"
+                            VerticalOptions="End"
+                            Margin="12"
+                            Padding="12,6"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            BackgroundColor="{AppThemeBinding Light=#22375A, Dark=#FFF1D6}">
+                        <Label Text="{AppThemeBinding Light='🌙 โหมดกลางคืน', Dark='☀️ โหมดกลางวัน'}"
+                               TextColor="{AppThemeBinding Light=White, Dark=#22375A}"
+                               FontSize="14" />
+                    </Border>
+                </Grid>
+            </Border>
+            <BoxView Grid.Row="1" Grid.Column="0" BackgroundColor="Red"></BoxView>
+            <Button Grid.Row="1" Grid.Column="0"
+                    Text="ดูเมนู"
+                    Style="{StaticResource OrderButton}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Clicked="OnMenuClicked" />
+            <BoxView Grid.Row="1" Grid.Column="1" BackgroundColor="blue"></BoxView>
+            <BoxView Grid.Row="2" Grid.Column="0" BackgroundColor="green"></BoxView>
+            <BoxView Grid.Row="2" Grid.Column="1" BackgroundColor="Yellow"></BoxView>
+        </Grid>
     </ScrollView>
 
 </ContentPage>
